@@ -21,6 +21,7 @@ import * as manifest from './manifest';
 import { PeripheralBaseNode } from './views/nodes/basenode';
 import { PeripheralTreeProvider } from './views/peripheral';
 import { NumberFormat } from './common';
+import { Plotter } from './plotting';
 
 export class Commands {
     public constructor(protected peripheralProvider: PeripheralTreeProvider) {
@@ -35,6 +36,14 @@ export class Commands {
             vscode.commands.registerCommand(`${manifest.PACKAGE_NAME}.svd.pin`, node => this.peripheralsTogglePin(node)),
             vscode.commands.registerCommand(`${manifest.PACKAGE_NAME}.svd.unpin`, node => this.peripheralsTogglePin(node)),
             vscode.commands.registerCommand(`${manifest.PACKAGE_NAME}.svd.refreshAll`, () => this.peripheralsForceRefresh()),
+            vscode.commands.registerCommand(`${manifest.PACKAGE_NAME}.svd.setGlobalFormat`, () => this.peripheralsSetGlobalFormat()),
+            vscode.commands.registerCommand(`${manifest.PACKAGE_NAME}.svd.plot`, (node: PeripheralBaseNode) => Plotter.plot(node)),
+            vscode.commands.registerCommand(`${manifest.PACKAGE_NAME}.svd.openPlots`, () => vscode.commands.executeCommand('mcu-debug.debug-tracker-vscode.plot.open')),
+            vscode.workspace.onDidChangeConfiguration((e) => {
+                if (e.affectsConfiguration(`${manifest.PACKAGE_NAME}.${manifest.CONFIG_DEFAULT_FORMAT}`)) {
+                    this.peripheralProvider.refresh();
+                }
+            })
         );
     }
 
@@ -69,6 +78,23 @@ export class Commands {
 
         node.format = result.value;
         this.peripheralProvider.refresh();
+    }
+
+    /** The format of every register and field set to Auto (the view's global setting) */
+    private async peripheralsSetGlobalFormat(): Promise<void> {
+        const config = vscode.workspace.getConfiguration(manifest.PACKAGE_NAME);
+        const current = config.get<string>(manifest.CONFIG_DEFAULT_FORMAT, 'auto');
+        const items = [
+            { label: 'Auto', description: 'Hex for registers and wide fields, binary for narrow fields', value: 'auto' },
+            { label: 'Hex', description: 'Hexadecimal', value: 'hex' },
+            { label: 'Decimal', description: 'Decimal', value: 'dec' },
+            { label: 'Binary', description: 'Binary', value: 'bin' }
+        ].map((i) => ({ ...i, picked: i.value === current, label: (i.value === current ? '$(check) ' : '') + i.label }));
+        const result = await vscode.window.showQuickPick(items, { title: 'Display format of all registers and fields set to Auto' });
+        if (result) {
+            await config.update(manifest.CONFIG_DEFAULT_FORMAT, result.value, vscode.ConfigurationTarget.Global);
+            this.peripheralProvider.refresh();
+        }
     }
 
     private async peripheralsForceRefresh(node?: PeripheralBaseNode): Promise<void> {

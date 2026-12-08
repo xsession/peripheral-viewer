@@ -286,6 +286,19 @@ export class PeripheralFieldNode extends PeripheralBaseNode {
         });
     }
 
+    /** The value for the plot panel: the enumeration name when there is one, so enumerated fields plot as states */
+    public getPlotValue(): number | string | undefined {
+        if (this.accessType === AccessType.WriteOnly || this.name.toLowerCase() === 'reserved') {
+            return undefined;
+        }
+        const value = this.getCurrentValue();
+        return this.enumeration ? this.getEnumerationValue(value) ?? String(value) : value;
+    }
+
+    public getPlotBits(): number {
+        return this.width;
+    }
+
     public getCopyValue(): string {
         const value = this.parent.extractBits(this.offset, this.width);
         switch (this.getFormat()) {

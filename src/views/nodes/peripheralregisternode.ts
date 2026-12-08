@@ -222,6 +222,15 @@ export class PeripheralRegisterNode extends ClusterOrRegisterBaseNode {
         }
     }
 
+    /** The value for the plot panel (see plotting.ts); undefined when it cannot be read */
+    public getPlotValue(): number | undefined {
+        return this.accessType === AccessType.WriteOnly ? undefined : this.currentValue;
+    }
+
+    public getPlotBits(): number {
+        return this.size;
+    }
+
     public getCopyValue(): string {
         switch (this.getFormat()) {
             case NumberFormat.Decimal:

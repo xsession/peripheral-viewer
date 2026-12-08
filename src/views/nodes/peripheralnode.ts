@@ -26,6 +26,7 @@ import { MemUtils } from '../../memreadutils';
 import { AccessType } from '../../svd-parser';
 import { hexFormat } from '../../utils';
 import { EnumerationMap } from './peripheralfieldnode';
+import { defaultNumberFormat, Plotter } from '../../plotting';
 
 export interface PeripheralOptions {
     name: string;
@@ -128,11 +129,11 @@ export class PeripheralNode extends PeripheralBaseNode {
     }
 
     public getFormat(): NumberFormat {
-        return this.format;
+        return this.format !== NumberFormat.Auto ? this.format : defaultNumberFormat();
     }
 
     public async updateData(): Promise<boolean> {
-        if (!this.expanded) {
+        if (!this.expanded && !Plotter.wants(this)) {
             return false;
         }
 
@@ -156,6 +157,7 @@ export class PeripheralNode extends PeripheralBaseNode {
         try {
             const promises = this.children.map((r) => r.updateData());
             await Promise.all(promises);
+            Plotter.sample(this);
             return true;
         } catch (e) {
             /* This should never happen */

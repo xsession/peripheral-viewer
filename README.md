@@ -85,6 +85,15 @@ It is possible to extend the MCU Peripheral Viewer with your VSCode extension an
 
 The `peripherals` variable will define the source to load the peripherals information. Peripherals could be loaded from VSCode command which is defined after `command:` prefix in `peripherals` variable. For more details about the implementation, please check the [Extending MCU Peripheral Viewer](./docs/extending-peripheral-viewer.md) document.
 
+## Display formats and plots
+
+* **Set Value Format** on a peripheral, cluster, register or field sets its own format (Auto inherits from the parent).
+* **Set Display Format of All** in the view's title bar sets `mcu-debug.peripheral-viewer.defaultFormat`, used by
+  everything left on Auto.
+* **Plot** on a register or field adds it to the debug tracker's Plots panel (time plot, bar plot, histogram,
+  spectrum); on a peripheral or cluster it adds all its registers. Values are sampled each time the program stops,
+  and a plotted peripheral is read even when it is collapsed. Enumerated fields are plotted by their names.
+
 ## Settings
 
 All variable key names used to extract data from debug launch configurations can be modified. This allows variable name clashes to be avoided as well as the need to duplicate configuration entries.

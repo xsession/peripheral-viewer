@@ -101,6 +101,24 @@
         "command": "mcu-debug.peripheral-viewer.svd.refreshAll",
         "title": "Refresh All",
         "icon": "$(refresh)"
+      },
+      {
+        "command": "mcu-debug.peripheral-viewer.svd.setGlobalFormat",
+        "title": "Set Display Format of All",
+        "icon": "$(symbol-numeric)",
+        "category": "Peripherals"
+      },
+      {
+        "command": "mcu-debug.peripheral-viewer.svd.plot",
+        "title": "Plot",
+        "icon": "$(graph-line)",
+        "category": "Peripherals"
+      },
+      {
+        "command": "mcu-debug.peripheral-viewer.svd.openPlots",
+        "title": "Open Plots",
+        "icon": "$(graph)",
+        "category": "Peripherals"
       }
     ],
     "menus": {
@@ -131,6 +149,10 @@
         },
         {
           "command": "mcu-debug.peripheral-viewer.svd.refreshAll",
+          "when": "false"
+        },
+        {
+          "command": "mcu-debug.peripheral-viewer.svd.plot",
           "when": "false"
         }
       ],
@@ -165,6 +187,16 @@
           "command": "mcu-debug.peripheral-viewer.svd.refreshAll",
           "when": "view == mcu-debug.peripheral-viewer.svd && debugState == stopped",
           "group": "navigation"
+        },
+        {
+          "command": "mcu-debug.peripheral-viewer.svd.setGlobalFormat",
+          "when": "view == mcu-debug.peripheral-viewer.svd",
+          "group": "navigation@8"
+        },
+        {
+          "command": "mcu-debug.peripheral-viewer.svd.openPlots",
+          "when": "view == mcu-debug.peripheral-viewer.svd",
+          "group": "navigation@9"
         }
       ],
       "view/item/context": [
@@ -242,6 +274,15 @@
           "command": "mcu-debug.peripheral-viewer.svd.setFormat",
           "when": "view == mcu-debug.peripheral-viewer.svd",
           "group": "navigation"
+        },
+        {
+          "command": "mcu-debug.peripheral-viewer.svd.plot",
+          "when": "view == mcu-debug.peripheral-viewer.svd && viewItem =~ /^(registerRW|registerRO|field|fieldRO|peripheral|peripheral.pinned|cluster)$/",
+          "group": "inline"
+        },
+        {
+          "command": "mcu-debug.peripheral-viewer.svd.plot",
+          "when": "view == mcu-debug.peripheral-viewer.svd && viewItem =~ /^(registerRW|registerRO|field|fieldRO|peripheral|peripheral.pinned|cluster)$/"
         }
       ]
     },
@@ -288,6 +329,23 @@
           "type": "boolean",
           "default": true,
           "description": "Save layout of peripheral view between sessions"
+        },
+        "mcu-debug.peripheral-viewer.defaultFormat": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "hex",
+            "dec",
+            "bin"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Hex for registers and wide fields, binary for fields narrower than 4 bits",
+            "Hexadecimal",
+            "Decimal",
+            "Binary"
+          ],
+          "description": "Display format of every register and field whose own format is Auto (set a single one with 'Set Value Format' on it)"
         }
       }
     }
