@@ -18,7 +18,7 @@
 
 import * as vscode from 'vscode';
 
-const CORTEX_EXTENSION = 'marus25.cortex-debug';
+const CORTEX_EXTENSION = 'xsession.cortex-debug';
 
 interface SVDInfo {
     expression: RegExp;

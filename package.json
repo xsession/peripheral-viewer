@@ -1,16 +1,16 @@
 {
   "name": "peripheral-viewer",
-  "displayName": "Peripheral Viewer",
+  "displayName": "Peripheral Viewer (xsession)",
   "description": "Standalone Peripheral(SVD) Viewer extension extracted from cortex-debug, now works with any debugger",
   "version": "1.6.1",
   "preview": true,
-  "publisher": "mcu-debug",
+  "publisher": "xsession",
   "author": "haneefdm & thegecko",
   "license": "MIT",
   "main": "dist/desktop/extension.js",
   "browser": "dist/browser/extension.js",
-  "repository": "https://github.com/mcu-debug/peripheral-viewer",
-  "qna": "https://github.com/mcu-debug/peripheral-viewer/issues",
+  "repository": "https://github.com/xsession/peripheral-viewer",
+  "qna": "https://github.com/xsession/peripheral-viewer/issues",
   "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.75.0"
@@ -31,7 +31,7 @@
     "serve": "serve --cors -p 9000"
   },
   "dependencies": {
-    "debug-tracker-vscode": "^0.0.15",
+    "debug-tracker-vscode": "file:../debug-tracker-vscode/lib",
     "jszip": "^3.10.1",
     "node-fetch": "^2.6.7",
     "xml2js": "^0.4.23"

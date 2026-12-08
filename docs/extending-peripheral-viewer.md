@@ -74,7 +74,7 @@ You need to add your command to `activationEvents` in the package.json and defin
     "onCommand:myExtension.command.to.get.peripherals"
   ],
   "extensionDependencies": [
-    "mcu-debug.peripheral-viewer"
+    "xsession.peripheral-viewer"
   ],
   ...
 }
